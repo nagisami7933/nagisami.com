@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nagisami | Official Web Site</title>
+    <meta name="description" content="Official web site for the music project 'nagisami'. Biography, music links, portfolio, and unreleased demos.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Background Logo Video (Persistent) -->
+    <div id="video-container">
+        <video id="bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="logo.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Global Rain Canvas -->
+    <canvas id="rain-canvas"></canvas>
+
+    <!-- Rain Sound Toggle -->
+    <button id="rain-sound-toggle" class="sound-toggle" aria-label="Toggle Rain Sound">
+        <!-- Muted Icon -->
+        <svg id="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <!-- Playing Icon (Hidden initially) -->
+        <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#home" class="nav-link active" data-target="home" id="nav-home"><span>HOME</span></a>
+            <a href="#biography" class="nav-link" data-target="biography" id="nav-bio"><span>BIOGRAPHY</span></a>
+            <a href="#music" class="nav-link" data-target="music" id="nav-music"><span>MUSIC・VIDEO</span></a>
+            <a href="#portfolio" class="nav-link" data-target="portfolio" id="nav-portfolio"><span>PORTFOLIO</span></a>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        <!-- HOME Section -->
+        <section id="home" class="page-section active">
+            <!-- Home is mostly empty to showcase the rotating logo -->
+            <div class="home-text fade-in">
+            </div>
+        </section>
+
+        <!-- BIOGRAPHY Section -->
+        <section id="biography" class="page-section">
+            <div class="content-wrapper fade-in">
+                <h2 class="section-title">BIOGRAPHY</h2>
+                <div class="bio-layout">
+                    <div class="bio-image">
+                        <img src="A75B1B4F-A329-4DEA-9E0C-BB5E02C10739.JPG" alt="nagisami profile visual">
+                    </div>
+                    <div class="bio-text">
+                        <p class="bio-name"><strong>nagisami / 渚渼</strong></p>
+                        
+                        <div class="bio-jp">
+                            <p>nagisamiは米田凰希による日本のソロプロジェクト。</p>
+                            <p>「揺らぐ音、広がる波」をキーコンセプトに掲げ、理想の音像を制作、発表活動を主とする。音によるイメージの共有、メッセージや言葉を超えた音の広がりと繋がりを目指す。</p>
+                            <p>作曲からマスタリングまでの制作工程全てを自宅ベッドルームスタジオでのセルフプロデュースによって完結させる。</p>
+                            <p>影響を受けた2000年代前後の音楽(主にシューゲイズやインディーロック、オルタナ、ヘビィメタル、アンビエント等)をベースに、音声合成等の技術の使用、ボーカリストとの共作など、柔軟な形かつオルタナティブな思考で作品を制作している。</p>
+                            <p>生成AIを用いた映像表現などにも力を入れ、常に新しい表現を模索している。</p>
+                            <p>2024年8月、「黎明」をリリース、活動開始。</p>
+                        </div>
+                        
+                        <div class="bio-en">
+                            <p>nagisami is a solo project by Japanese artist Kouki Yoneda.</p>
+                            <p>Rooted in the concept of “swaying sound, spreading waves,” nagisami focuses on crafting ideal soundscapes and aims to create sonic connections that transcend words and messages.</p>
+                            <p>Every aspect of the production process—from composition to mastering—is completed in a self-produced, bedroom studio environment.</p>
+                            <p>Drawing influence from early 2000s music, particularly shoegaze, indie rock, alternative, heavy metal, and ambient, nagisami’s sound blends emotional intensity with textural depth. The project incorporates flexible, alternative approaches including vocal synthesis technologies and collaborations with vocalists to push creative boundaries.</p>
+                            <p>I am also dedicated to exploring visual expressions through generative AI, constantly seeking new forms of artistic expression.</p>
+                            <p>nagisami began its artistic journey in August 2024 with the release of the debut single “Reimei.”</p>
+                        </div>
+
+                        <div class="bio-social">
+                            <a href="https://www.instagram.com/nagisami7933/?locale=ja_JP" target="_blank" class="bio-link">Instagram</a>
+                            <a href="https://open.spotify.com/playlist/0BIp4gpYqrDBLkDqKuNJML?si=042587fbe8c04241" target="_blank" class="bio-link">Inspiration behind "nagisami" (Spotify playlist)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MUSIC Section -->
+        <section id="music" class="page-section">
+            <div class="content-wrapper fade-in">
+                <h2 class="section-title">MUSIC・VIDEO</h2>
+                
+                <div class="music-layout">
+                    <div class="streaming-links">
+                        <h3>Streaming&BUY</h3>
+                        <ul>
+                            <li><a href="https://open.spotify.com/intl-ja/artist/2PlI7FPTotK3WKbkj0mohV?si=qVHW5jVKRceX3x8H2IT3BA" target="_blank">Spotify</a></li>
+                            <li><a href="https://music.apple.com/jp/artist/nagisami/1759726554" target="_blank">Apple Music</a></li>
+                            <li><a href="https://youtube.com/@yonedakouki373?si=qHxI15yzPW9yywzN" target="_blank">YouTube</a></li>
+                            <li><a href="https://nagisami7933.bandcamp.com/" target="_blank">Bandcamp</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="video-embed">
+                        <h3>Video</h3>
+                        <div class="video-list">
+                            <div class="iframe-container">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/EV1doReky0s?si=kmpUeQyVwWBpam7i" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="iframe-container">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/HP4O-Es7xZo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="iframe-container">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/SGpu5xtNx-k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="iframe-container">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/U5Ba-UW1VdY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO Section -->
+        <section id="portfolio" class="page-section">
+            <div class="content-wrapper fade-in">
+                <h2 class="section-title">PORTFOLIO</h2>
+                
+                <h3 style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; margin-bottom: 2rem; border-bottom: 1px solid #eee; padding-bottom: 1rem;">Unreleased Demo</h3>
+
+                <div class="unreleased-demos" style="margin-bottom: 4rem;">
+                    <div class="demo-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                        <div class="demo-item" data-src="path_demo.mp3" data-title="path (demo)">
+                            <div class="demo-info">
+                                <span class="demo-title">path (demo)</span>
+                            </div>
+                        </div>
+                        <div class="demo-item" data-src="ui_demo.mp3" data-title="u.i (demo)">
+                            <div class="demo-info">
+                                <span class="demo-title">u.i (demo)</span>
+                            </div>
+                        </div>
+                        <div class="demo-item" data-src="20240420_demo2.mp3" data-title="20240420 (demo)">
+                            <div class="demo-info">
+                                <span class="demo-title">20240420 (demo)</span>
+                            </div>
+                        </div>
+                        <div class="demo-item" data-src="20251231_demo.mp3" data-title="20251231 (demo)">
+                            <div class="demo-info">
+                                <span class="demo-title">20251231 (demo)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; margin-bottom: 2rem; border-bottom: 1px solid #eee; padding-bottom: 1rem;">Image</h3>
+                
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <img src="1.jpg" alt="nagisami portfolio image 1">
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="2.jpg" alt="nagisami portfolio image 2">
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="3.jpg" alt="nagisami portfolio image 3">
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="4.jpg" alt="nagisami portfolio image 4">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Persistent Audio Player -->
+    <div id="audio-player" class="player-hidden">
+        <audio id="global-audio"></audio>
+        <canvas id="audio-visualizer"></canvas>
+        <div class="player-controls">
+            <div class="player-info">
+                <span id="player-status">NOW PLAYING</span>
+                <span id="player-track-name">Track Name</span>
+            </div>
+            <div class="player-buttons">
+                <button id="play-pause-btn">PAUSE</button>
+                <button id="close-player-btn">CLOSE</button>
+            </div>
+        </div>
+        <div class="progress-bar-container" id="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Expanded Image">
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
